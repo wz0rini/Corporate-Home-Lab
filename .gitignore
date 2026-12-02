@@ -1,0 +1,10 @@
+Notes.md
+_Workspace/
+*.iso
+*.vmdk
+*.vmx
+*.vmem
+*.vmsn
+*.vmss
+*.nvram
+.obsidian/
