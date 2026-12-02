@@ -19,12 +19,12 @@ The lab uses isolated VMware Host-Only virtual networks (broadcast domains) rout
 
 ### Host Inventory
 
-| Hostname | Role | Operating System | IP Address | vCPU / RAM / Disk |
-| :--- | :--- | :--- | :--- | :--- |
-| `opnsense-fw` | Firewall & Router | OPNsense (FreeBSD) | `10.10.10.1` / `10.10.20.1` | 2 vCPU / 2 GB / 20 GB |
-| `DC-01` | Domain Controller & DNS | Windows Server 2022 | `10.10.20.10/24` | 2 vCPU / 4 GB / 60 GB |
-| `WS-01` | Corporate Workstation | Windows 11 | `10.10.10.10/24` | 2 vCPU / 4 GB / 60 GB |
-| `splunk-server` | Centralized SIEM | Ubuntu Server 24.04 LTS | `10.10.20.20/24` | 4 vCPU / 6 GB / 100 GB |
+| Hostname        | Role                    | Operating System        | IP Address                      | vCPU / RAM / Disk      |
+| :-------------- | :---------------------- | :---------------------- | :------------------------------ | :--------------------- |
+| `opnsense-fw`   | Firewall & Router       | OPNsense (FreeBSD)      | `10.10.10.1` / `10.10.20.1`     | 2 vCPU / 2 GB / 20 GB  |
+| `DC-01`         | Domain Controller & DNS | Windows Server 2022     | `10.10.20.10/24`                | 2 vCPU / 4 GB / 60 GB  |
+| `WS-01`         | Corporate Workstation   | Windows 11              | `DHCP (LAB-LAN, 10.10.10.0/24)` | 2 vCPU / 4 GB / 60 GB  |
+| `splunk-server` | Centralized SIEM        | Ubuntu Server 24.04 LTS | `10.10.20.20/24`                | 4 vCPU / 6 GB / 100 GB |
 
 **Host Hardware:** AMD Ryzen 5 3600 (6C/12T), 32 GB DDR4 RAM, VMware Workstation Pro 26H1.
 
