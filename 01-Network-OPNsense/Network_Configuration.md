@@ -7,6 +7,9 @@ This document describes the virtual network setup for the isolated lab in VMware
 To control traffic with the firewall and simulate enterprise routing, three separate virtual networks (VMnets, each its own broadcast domain) are configured in VMware's Virtual Network Editor.
 
 ![VMware Virtual Network Editor Setup](assets/vnet_config.png)
+
+> [!NOTE]
+> `VMnet2` and `VMnet3` are host-only networks with the option "Connect a host virtual adapter to this network" turned off, so the Windows host has no interface in them. For this reason the Virtual Network Editor lists their type as "Custom". VMs in one of these networks can reach VMs in the other only through OPNsense.
 ### 1. WAN Interface (External Gateway)
 * **VMware Switch:** `VMnet8`
 * **Network Type:** NAT (Network Address Translation)
