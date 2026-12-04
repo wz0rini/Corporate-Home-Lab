@@ -44,7 +44,7 @@ The lab uses isolated VMware Host-Only virtual networks (broadcast domains) rout
 * [x] Deploy OPNsense (`opnsense-fw`) with WAN, `LAB-LAN`, and `LAB-SERVERS` interfaces.
 * [x] Deploy `DC-01`, promote to Domain Controller for `lab.pwr.com`, and configure Forward/Reverse DNS.
 * [x] Join `WS-01` to `lab.pwr.com` across subnets.
-* [x] Build OU structure (`Corp_Objects`), tiered admin accounts, and hardening GPOs.
+* [x] Build OU structure (`Corp_Objects`), separate admin accounts, and hardening GPOs.
 * [x] Automate user creation with a PowerShell script (`OnboardUsers.ps1`).
 * [x] Restrict `LAB-LAN` to `LAB-SERVERS` traffic using OPNsense port aliases and block access to the physical home network.
 
