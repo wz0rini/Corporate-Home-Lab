@@ -60,32 +60,43 @@ After applying the settings and setting the root password, OPNsense reloaded and
 
 ## 🔒 OPNsense Inter-Subnet Firewall Rules
 To enforce least-privilege network isolation between user endpoints (`LAB-LAN`: `10.10.10.0/24`) and critical server infrastructure (`LAB-SERVERS`: `10.10.20.0/24`), stateful firewall rules and port aliases were deployed on OPNsense.
+### 1. Port Aliases
+**AD Core Ports:**
 
-### 1. Active Directory Port Alias Configuration (`AD_Core_Ports`)
+| Port          | Service / Protocol                 | Functional Purpose               |
+| :------------ | :--------------------------------- | :------------------------------- |
+| **53**        | DNS (TCP/UDP)                      | Domain Name Resolution           |
+| **88**        | Kerberos (TCP/UDP)                 | User Authentication              |
+| **123**       | NTP (UDP)                          | Domain Time Synchronization      |
+| **135**       | RPC (TCP)                          | Endpoint Mapper / DCOM           |
+| **389 / 636** | LDAP / LDAPS                       | Directory Queries & Security     |
+| **445**       | SMB (TCP)                          | Group Policy Processing & SYSVOL |
+| **3268**      | Global Catalog                     | Multi-Domain Forest Searches     |
+| **464**       | Kerberos Password Change (TCP/UDP) | Password Changes & `kpasswd`     |
 
-| Port | Service / Protocol | Functional Purpose |
-| :--- | :--- | :--- |
-| **53** | DNS (TCP/UDP) | Domain Name Resolution |
-| **88** | Kerberos (TCP/UDP) | User Authentication |
-| **123** | NTP (UDP) | Domain Time Synchronization |
-| **135** | RPC (TCP) | Endpoint Mapper / DCOM |
-| **389 / 636** | LDAP / LDAPS | Directory Queries & Security |
-| **445** | SMB (TCP) | Group Policy Processing & SYSVOL |
-| **3268** | Global Catalog | Multi-Domain Forest Searches |
+**Splunk Ports:**
 
-### 2. LAB-LAN Interface Rule Base Evaluation
+| **Port** | **Service / Protocol**        | **Functional Purpose**            |
+| -------- | ----------------------------- | --------------------------------- |
+| **8000** | HTTP / HTTPS (TCP)            | Splunk Web Interface & Management |
+| **9997** | Splunk S2S / Forwarding (TCP) | Universal Forwarder Log Ingestion |
+### 2. Host & Network Aliases
+* **`Host_DC01`:** `10.10.20.10` (`DC-01` - Active Directory Domain Controller) 
+* **`Host_SIEM`:** `10.10.20.20` (`splunk-server` - Splunk Enterprise SIEM) 
+* **`Home_Networks`:** `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` (RFC1918 private address ranges)
+### 3. `LAB-LAN` Interface Rule Base Order
 
-*Note: OPT1 is the OPNsense interface for LAB-SERVERS (10.10.20.0/24).*
-
-| Priority | Action  | Source        | Destination | Ports           | Description                                       |
-| :------- | :------ | :------------ | :---------- | :-------------- | :------------------------------------------------ |
-| **1**    | `Pass`  | `LAN net`     | `OPT1 net`  | `AD_Core_Ports` | Permits mandatory Active Directory & DNS traffic. |
-| **2**    | `Block` | `LAN net`     | `OPT1 net`  | `ANY`           | Denies all unauthorized lateral traffic.          |
-
-### 3. Isolation Verification
+| Priority | **Protocol** | Action  | Source        | Destination       | Ports           | Description                                                |
+| :------- | :----------- | :------ | :------------ | :---------------- | :-------------- | :--------------------------------------------------------- |
+| **1**    | IPv4 TCP/UDP | `Pass`  | `LAB_LAN net` | `Host_DC01`       | `AD_Core_Ports` | Permits AD & DNS traffic strictly to `DC-01`               |
+| **2**    | IPv4 TCP     | `Pass`  | `LAB_LAN net` | `Host_SIEM`       | `Splunk_Ports`  | Permits Splunk Web UI (`8000`) and log forwarding (`9997`) |
+| **3**    | IPv4+6 \*    | `Block` | `LAB_LAN net` | `LAB_SERVERS net` | `ANY`           | Denies all other lateral traffic to the server subnet      |
+| **4**    | IPv4+6 \*    | `Block` | `LAB_LAN net` | `Home_Networks`   | `ANY`           | Isolates the lab from home and private RFC1918 networks    |
+| **5**    | IPv4 \*      | `Pass`  | `LAB_LAN net` | `ANY`             | `ANY`           | Allows IPv4 outbound internet access via WAN (`VMnet8`)    |
+| **6**    | IPv6 \*      | `Pass`  | `LAB_LAN net` | `ANY`             | `ANY`           | Allows IPv6 outbound internet access via WAN (`VMnet8`)    |
 
 ![Firewall Rule Configuration](assets/opnsense_rules.png)
-
+### 4. Isolation Verification
 ![Network Lockdown Connection Test](assets/opnsense_test_results.png)
 
 ---
