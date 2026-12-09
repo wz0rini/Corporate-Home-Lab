@@ -81,7 +81,7 @@ After the promotion and reboot I changed three things:
 
 * **IP address:** assigned by DHCP from OPNsense (LAB-LAN, `10.10.10.0/24`)
 * **Gateway:** `10.10.10.1` (OPNsense LAN interface)
-* **DNS servers:** `10.10.20.10` (`DC-01`) and `10.10.10.1` (OPNsense), both provided by the OPNsense DHCP server
+* **DNS server:** `10.10.20.10` (`DC-01`), provided by the OPNsense DHCP server
 
 The workstation must use `DC-01` as a DNS server, otherwise it cannot find the domain.
 
