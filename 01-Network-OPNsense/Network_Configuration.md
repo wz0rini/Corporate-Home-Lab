@@ -81,6 +81,7 @@ To enforce least-privilege network isolation between user endpoints (`LAB-LAN`: 
 | -------- | ----------------------------- | --------------------------------- |
 | **8000** | HTTP / HTTPS (TCP)            | Splunk Web Interface & Management |
 | **9997** | Splunk S2S / Forwarding (TCP) | Universal Forwarder Log Ingestion |
+
 **Web_Ports:**
 
 | **Port** | **Service / Protocol** | **Functional Purpose**          |
