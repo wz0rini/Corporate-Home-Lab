@@ -50,7 +50,7 @@ The lab uses isolated VMware Host-Only virtual networks (broadcast domains) rout
 
 ### Phase 2: SIEM Deployment & Telemetry (In Progress)
 * [x] Deploy `splunk-server` (Ubuntu 24.04 LTS) with static IP `10.10.20.20` and 100 GB LVM root volume.
-* [ ] Finalize OPNsense egress filtering on `OPT1` and allow Universal Forwarder traffic (`9997/TCP`).
+* [x] Finalize OPNsense egress filtering on `LAB-SERVERS` and allow Universal Forwarder traffic (`9997/TCP`).
 * [ ] Install Splunk Enterprise under a dedicated `splunk` service account.
 * [ ] Enable Windows Advanced Audit Policies and PowerShell logging via GPO.
 * [ ] Deploy Sysmon and Splunk Universal Forwarders to `DC-01` and `WS-01`.
